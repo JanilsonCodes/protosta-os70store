@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Proposta comercial Digital Vision para desenvolvimento da loja online O$TENTA.">
+  <title>O$TENTA — Proposta Digital Vision</title>
+  <style>
+    :root {
+      --bg: #0c0c0d;
+      --panel: #151517;
+      --panel2: #1c1c1f;
+      --text: #f5f3f0;
+      --muted: #aaa6a2;
+      --wine: #702638;
+      --silver: #c7c2bd;
+      --line: rgba(255, 255, 255, .12)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6
+    }
+
+    a {
+      color: inherit
+    }
+
+    .wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto
+    }
+
+    nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .brand {
+      font-size: 15px;
+      letter-spacing: .2em;
+      font-weight: 800
+    }
+
+    .brand span {
+      color: #c58a98
+    }
+
+    .navtag {
+      font-size: 11px;
+      letter-spacing: .16em;
+      color: var(--muted);
+      text-transform: uppercase
+    }
+
+    .hero {
+      padding: 82px 0 68px;
+      position: relative;
+      overflow: hidden
+    }
+
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border: 1px solid rgba(112, 38, 56, .42);
+      border-radius: 50%;
+      right: -160px;
+      top: -150px;
+      box-shadow: 0 0 0 45px rgba(112, 38, 56, .04), 0 0 0 90px rgba(112, 38, 56, .025);
+      pointer-events: none
+    }
+
+    .eyebrow {
+      color: #d49aa7;
+      font-size: 11px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      font-weight: 700
+    }
+
+    h1 {
+      font-size: clamp(46px, 8vw, 86px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      margin: 20px 0 18px;
+      max-width: 800px
+    }
+
+    h1 span {
+      color: #c58a98
+    }
+
+    .lead {
+      color: #c4bfbb;
+      max-width: 610px;
+      font-size: 17px
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px
+    }
+
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 8px 13px;
+      color: var(--silver);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    section {
+      padding: 58px 0;
+      border-top: 1px solid var(--line)
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 28px
+    }
+
+    .kicker {
+      font-size: 11px;
+      letter-spacing: .2em;
+      color: #c58a98;
+      text-transform: uppercase;
+      font-weight: bold
+    }
+
+    h2 {
+      font-size: clamp(27px, 4vw, 42px);
+      line-height: 1.1;
+      letter-spacing: -.04em;
+      margin: 8px 0 0
+    }
+
+    .section-note {
+      color: var(--muted);
+      max-width: 390px;
+      font-size: 13px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px
+    }
+
+    .item {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 22px;
+      border-radius: 12px
+    }
+
+    .item h3 {
+      font-size: 16px;
+      margin: 0 0 8px
+    }
+
+    .item p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .item .num {
+      color: #c58a98;
+      font-size: 11px;
+      letter-spacing: .16em;
+      margin-bottom: 15px
+    }
+
+    .list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0 30px
+    }
+
+    .list-item {
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+      font-size: 14px;
+      color: #ddd8d3
+    }
+
+    .check {
+      color: #c58a98;
+      font-weight: bold
+    }
+
+    .price-panel {
+      background: linear-gradient(135deg, #21171a, #151517 58%);
+      border: 1px solid rgba(197, 138, 152, .35);
+      border-radius: 18px;
+      padding: clamp(24px, 5vw, 48px);
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 30px;
+      align-items: center
+    }
+
+    .old {
+      color: #aaa6a2;
+      text-decoration: line-through;
+      font-size: 18px
+    }
+
+    .saving {
+      display: inline-block;
+      color: #f0c6cf;
+      background: rgba(112, 38, 56, .35);
+      border: 1px solid rgba(197, 138, 152, .35);
+      padding: 6px 11px;
+      border-radius: 30px;
+      font-size: 11px;
+      letter-spacing: .08em;
+      margin-left: 8px
+    }
+
+    .price {
+      font-size: clamp(48px, 7vw, 76px);
+      letter-spacing: -.07em;
+      line-height: 1;
+      font-weight: 800;
+      margin: 10px 0
+    }
+
+    .currency {
+      font-size: 15px;
+      letter-spacing: .12em;
+      color: var(--silver)
+    }
+
+    .payment {
+      background: rgba(0, 0, 0, .2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px
+    }
+
+    .payment h3 {
+      margin: 0 0 15px;
+      font-size: 14px
+    }
+
+    .payrow {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px
+    }
+
+    .payrow:last-child {
+      border: 0
+    }
+
+    .payrow strong {
+      font-variant-numeric: tabular-nums
+    }
+
+    .optional {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px
+    }
+
+    .optional .item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 170px
+    }
+
+    .optional .amount {
+      font-size: 25px;
+      font-weight: 700;
+      margin-top: 18px
+    }
+
+    .monthly {
+      border-left: 3px solid var(--wine)
+    }
+
+    .note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 17px
+    }
+
+    footer {
+      padding: 38px 0 48px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .footerbrand {
+      color: var(--text);
+      font-weight: 800;
+      letter-spacing: .16em
+    }
+
+    .cta {
+      display: inline-flex;
+      margin-top: 28px;
+      background: var(--wine);
+      color: #fff;
+      text-decoration: none;
+      padding: 13px 19px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: bold;
+      transition: .2s
+    }
+
+    .cta:hover {
+      background: #873349;
+      transform: translateY(-2px)
+    }
+
+    @media(max-width:700px) {
+      .wrap {
+        width: min(100% - 30px, 560px)
+      }
+
+      nav {
+        height: 65px
+      }
+
+      .navtag {
+        font-size: 9px
+      }
+
+      .hero {
+        padding: 62px 0 50px
+      }
+
+      .hero:after {
+        right: -280px
+      }
+
+      .section-head {
+        display: block
+      }
+
+      .section-note {
+        margin-top: 12px
+      }
+
+      .grid,
+      .list,
+      .price-panel,
+      .optional {
+        grid-template-columns: 1fr
+      }
+
+      .price-panel {
+        gap: 22px
+      }
+
+      .list {
+        gap: 0
+      }
+
+      footer {
+        display: block
+      }
+
+      footer div+div {
+        margin-top: 12px
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111
+      }
+
+      .wrap {
+        width: 100%
+      }
+
+      .hero,
+      section,
+      footer {
+        break-inside: avoid
+      }
+
+      .item,
+      .payment,
+      .price-panel {
+        background: #f7f5f4;
+        color: #111;
+        border-color: #ddd
+      }
+
+      .item p,
+      .section-note,
+      .note,
+      .old,
+      footer {
+        color: #555
+      }
+
+      .price-panel {
+        background: #f5eeee
+      }
+
+      .pill {
+        color: #333;
+        border-color: #ccc
+      }
+
+      .cta {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">DIGITAL <span>VISION</span></div>
+      <div class="navtag">Proposta comercial · 2026</div>
+    </nav>
+
+    <header class="hero">
+      <div class="eyebrow">Proposta especial · Black Friday</div>
+      <h1>A próxima fase<br>da <span>O$TENTA.</span></h1>
+      <p class="lead">Uma loja online criada para apresentar a identidade da marca, organizar os produtos e facilitar as
+        encomendas — com uma experiência pensada para os clientes em qualquer dispositivo.</p>
+      <div class="hero-meta"><span class="pill">Loja online personalizada</span><span class="pill">Mobile
+          first</span><span class="pill">Presença no Google</span></div>
+      <a class="cta" href="#investimento">Ver investimento</a>
+    </header>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 / A solução</div>
+          <h2>Uma loja completa.<br>Uma marca mais acessível.</h2>
+        </div>
+        <p class="section-note">Vamos transformar o protótipo apresentado numa plataforma pronta para representar a
+          O$TENTA no digital.</p>
+      </div>
+      <div class="grid">
+        <article class="item">
+          <div class="num">01 — EXPERIÊNCIA</div>
+          <h3>Design personalizado</h3>
+          <p>Visual alinhado com a identidade streetwear da O$TENTA, adaptado a telemóveis, tablets e computadores.</p>
+        </article>
+        <article class="item">
+          <div class="num">02 — PRODUTOS</div>
+          <h3>Catálogo organizado</h3>
+          <p>Produtos com fotografias, preços, tamanhos, descrições, categorias, filtros e pesquisa.</p>
+        </article>
+        <article class="item">
+          <div class="num">03 — ENCOMENDAS</div>
+          <h3>Carrinho + WhatsApp</h3>
+          <p>O cliente escolhe os produtos, adiciona ao carrinho e envia a sua encomenda através do WhatsApp.</p>
+        </article>
+        <article class="item">
+          <div class="num">04 — MARCA</div>
+          <h3>Instagram integrado</h3>
+          <p>Ligações à presença social da marca e elementos de partilha para divulgar os produtos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 / Visibilidade</div>
+          <h2>Mais oportunidades<br>de ser encontrado.</h2>
+        </div>
+        <p class="section-note">A loja será preparada para os motores de pesquisa e para uma presença digital mais
+          consistente.</p>
+      </div>
+      <div class="list">
+        <div class="list-item"><span class="check">✓</span> Configuração técnica para indexação no Google</div>
+        <div class="list-item"><span class="check">✓</span> Otimização SEO básica das páginas</div>
+        <div class="list-item"><span class="check">✓</span> Títulos e descrições para pesquisas</div>
+        <div class="list-item"><span class="check">✓</span> Preparação de partilhas nas redes sociais</div>
+        <div class="list-item"><span class="check">✓</span> Configuração de domínio próprio</div>
+        <div class="list-item"><span class="check">✓</span> Configuração de ferramentas de análise, quando aplicável
+        </div>
+      </div>
+      <p class="note">A indexação e a posição nos resultados do Google dependem dos critérios do próprio Google; não é
+        possível garantir uma posição específica.</p>
+    </section>
+
+    <section id="investimento">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 / Investimento</div>
+          <h2>Condição especial<br>Black Friday.</h2>
+        </div>
+        <p class="section-note">Uma condição especial para avançarmos com a presença digital da O$TENTA.</p>
+      </div>
+      <div class="price-panel">
+        <div>
+          <div class="old">Preço normal: 34.000 CVE</div>
+          <span class="saving">POUPANÇA DE 6.000 CVE</span>
+          <div class="price">28.000</div>
+          <div class="currency">CVE · DESENVOLVIMENTO COMPLETO</div>
+          <p class="note">Inclui desenvolvimento, finalização do protótipo, preparação dos conteúdos fornecidos, testes
+            e publicação da loja online.</p>
+        </div>
+        <div class="payment">
+          <h3>Condições de pagamento</h3>
+          <div class="payrow"><span>Entrada · 30%</span><strong>8.400 CVE</strong></div>
+          <div class="payrow"><span>Na conclusão · 70%</span><strong>19.600 CVE</strong></div>
+          <p class="note">O segundo pagamento é efetuado na conclusão do projeto, antes da entrega final.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="kicker">04 / Extras</div>
+          <h2>Serviços adicionais.</h2>
+        </div>
+        <p class="section-note">Podem ser adicionados ao projeto conforme as necessidades da marca.</p>
+      </div>
+      <div class="optional">
+        <article class="item">
+          <div>
+            <div class="num">OPCIONAL · FOTOGRAFIA</div>
+            <h3>Fotografia profissional</h3>
+            <p>Produção de fotografias dos produtos para utilização na loja online e nas plataformas digitais.</p>
+          </div>
+          <div class="amount">7.000 CVE</div>
+        </article>
+        <article class="item monthly">
+          <div>
+            <div class="num">ACOMPANHAMENTO MENSAL</div>
+            <h3>Manutenção e suporte</h3>
+            <p>Acompanhamento técnico, correção de problemas, pequenos ajustes, atualizações e monitorização do
+              funcionamento.</p>
+          </div>
+          <div class="amount">2.500 CVE <span style="font-size:12px;color:#aaa;font-weight:400">/ mês</span></div>
+        </article>
+      </div>
+      <p class="note">A fotografia é um serviço opcional. A manutenção mensal é contratada separadamente. Domínio,
+        renovação e serviços externos pagos, caso necessários, serão acordados à parte.</p>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div>
+          <div class="kicker">05 / Próximo passo</div>
+          <h2>Vamos colocar<br>a O$TENTA online.</h2>
+        </div>
+        <p class="section-note">Com a aprovação da proposta e o pagamento da entrada, damos início à fase de finalização
+          e lançamento.</p>
+      </div>
+      <a class="cta" href="#investimento" onclick="window.print();return false;">Guardar proposta em PDF</a>
+    </section>
+
+    <footer>
+      <div>
+        <div class="footerbrand">O$TENTA × DIGITAL VISION</div>
+        <div>Proposta de desenvolvimento de loja online</div>
+      </div>
+      <div>Design · Desenvolvimento · Presença Digital</div>
+    </footer>
+  </div>
+</body>
+
+</html>
